@@ -1,0 +1,15 @@
+{
+  "[typst]": {
+    "editor.formatOnSave": true,
+    "editor.rulers": [80],
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on"
+  },
+  "tinymist.formatterPrintWidth": 80,
+  "tinymist.typstExtraArgs": ["--input", "config=configs/EPS230.toml"],
+  "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.rulers": [120],
+    },
+}

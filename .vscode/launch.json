@@ -1,0 +1,29 @@
+{
+  // Run with F5, or from the "Run and Debug" view (Ctrl+Shift+D).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Export PDF (one lecture, redo-poster)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/resources/scripts/main_export_pdf.py",
+      "args": ["${input:lecture}", "--redo-posters"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Export PDF (all lectures)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/resources/scripts/main_export_pdf.py",
+      "console": "integratedTerminal"
+    },
+  ],
+  "inputs": [
+    {
+      "id": "lecture",
+      "type": "promptString",
+      "description": "Lecture folder (e.g. cours-1)",
+      "default": "cours-"
+    }
+  ]
+}

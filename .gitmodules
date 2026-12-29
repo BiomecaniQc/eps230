@@ -1,0 +1,3 @@
+[submodule "resources/notes-cours-analyse-mouvement-humain"]
+	path = resources/notes-cours-analyse-mouvement-humain
+	url = https://github.com/BiomecaniQc/notes-cours-analyse-mouvement-humain.git
