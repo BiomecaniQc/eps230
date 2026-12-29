@@ -4,6 +4,32 @@
 #import "config.typ": is-student
 #import "typography.typ": french-punctuation
 
+/// Cover for `#pause` and co.: fades the text itself. touying's
+/// `semi-transparent-cover` draws a bar over it, too short for accented
+/// capitals (Ê), and its `alpha-changing-cover` straightens the apostrophes.
+/// Content without text (images, ...) still gets the semi-transparent overlay.
+#let fade-cover(self: none, alpha: 15%, body) = {
+  if not utils._contains-text(body, false) {
+    return utils.semi-transparent-cover(self: self, alpha: 100% - alpha, body)
+  }
+  context {
+    // Reaches the quotes, which the regex skips so they stay typographic
+    set text(fill: utils.update-alpha(text.fill, alpha))
+    // Reaches the text with its own color (e.g. #emph)
+    show regex("[^'\"]+"): it => context {
+      text(fill: utils.update-alpha(text.fill, alpha), it)
+    }
+    body
+  }
+}
+
+#let _skipped-slides = state("biomecaniqc-skipped-slides", 0)
+
+/// Skip `count` slide numbers after the current slide. Use it when a slide of
+/// the student version replaces several projected slides, so that the following
+/// ones have the same number in both versions.
+#let skip-slide-numbers(count) = _skipped-slides.update(count)
+
 /// Slide template for BiomécaniQc lectures, based on touying's university
 /// theme (16:9). Adds the title slide and the outline before the content.
 ///
@@ -164,7 +190,15 @@
       fill: self.colors.primary,
       context utils.slide-counter.display(),
     ),
-  ))
+  )) + context {
+    // Once the number is shown, so that only the next slides are affected
+    let skipped = _skipped-slides.get()
+    if skipped > 0 {
+      utils.slide-counter.update(n => n + skipped)
+      utils.last-slide-counter.update(n => n + skipped)
+      _skipped-slides.update(0)
+    }
+  }
 
   show: university-theme.with(
     aspect-ratio: "16-9",
@@ -195,7 +229,7 @@
       ),
     ),
     config-methods(
-      cover: utils.semi-transparent-cover.with(alpha: 85%),
+      cover: fade-cover,
     ),
     config-colors(neutral-darkest: text-color),
   )
@@ -225,7 +259,11 @@
     ))
   ]
 
-  set list(marker: text(size: 0.8em)[➢])
+  set list(marker: level => text(size: (0.9 - level * 0.1) * 1em)[➢])
+  show list.item: it => {
+    show list.item: set text(size: 0.85em)
+    it
+  }
 
   show enum.item: it => {
     let (number, body, ..fields) = it.fields()

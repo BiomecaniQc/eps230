@@ -17,6 +17,13 @@
       "program": "${workspaceFolder}/resources/scripts/main_export_pdf.py",
       "console": "integratedTerminal"
     },
+    {
+      "name": "Export Note de cours",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/resources/notes-cours-analyse-mouvement-humain",
+      "command": "typst compile main.typ notes-de-cours-EPS230.pdf --input config=configs/EPS230.toml"
+    }
   ],
   "inputs": [
     {

@@ -85,6 +85,6 @@
   box(place(
     dx: resolve(dx, page.width) - pos.x,
     dy: resolve(dy, page.height) - pos.y,
-    body,
+    block(width: page.width, height: page.height, body),
   ))
 }
